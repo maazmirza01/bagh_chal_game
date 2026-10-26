@@ -10,8 +10,8 @@ computer opponent that looks ahead using the **minimax** algorithm will be added
 
 | Name | Role |
 |------|------|
-| Maaz [last name] | Person A: board, display and movement rules |
-| [Partner's name] | Person B: game state, input and game loop |
+| Maaz Mirza | Person A: board, display and movement rules |
+| Syed Hammad Ur Rahman | Person B: game state, input and game loop |
 
 ---
 
@@ -29,9 +29,9 @@ The project is delivered in two parts.
 - [ ] Module 1: Board setup and connections (Maaz)
 - [ ] Module 2: Display (Maaz)
 - [ ] Module 3: Move generation (Maaz)
-- [ ] Module 4: Game state, applying moves, winner check ([Partner's name])
-- [ ] Module 5: Player input and validation ([Partner's name])
-- [ ] Module 6: Game loop and menu ([Partner's name])
+- [ ] Module 4: Game state, applying moves, winner check (Hammad)
+- [ ] Module 5: Player input and validation (Hammad)
+- [ ] Module 6: Game loop and menu (Hammad)
 - [ ] Full two-player game runs from start to finish
 - [ ] Tests pass, comments and style checked
 
@@ -335,9 +335,9 @@ an undo option.
 
 ## How we work together
 
-Maaz keeps the repository. [Partner's name] is not on GitHub, so he sends each
+Maaz keeps the repository. Hammad is not on GitHub, so he sends each
 finished module to Maaz, who runs the tests and then commits it with
-[Partner's name] as the author of the commit, so the history shows who wrote what.
+Hammad as the author of the commit, so the history shows who wrote what.
 We agreed the formats and function names in a shared design document before
 writing any code, so each half fits together.
 
@@ -347,7 +347,7 @@ writing any code, so each half fits together.
 
 - **Maaz** is responsible for the board, the display and the move generation
   (Modules 1 to 3), which are the foundation the rest of the game stands on.
-- **[Partner's name]** is responsible for the game state, move application and
+- **Syed Hammad** is responsible for the game state, move application and
   winner check, the input handling and the game loop (Modules 4 to 6), which make
   the game playable and robust.
 - **Both of us** designed the game structure, agreed the shared formats, review
