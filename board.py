@@ -1,6 +1,6 @@
 import constants
 
-def draw_board(board, state):
+def draw_board(board, state, trapped):
     board_layout = [
         ["|", "\\", "|", "/", "|", "\\", "|", "/", "|"],
         ["|", "/", "|", "\\", "|", "/", "|", "\\", "|"],
@@ -60,7 +60,7 @@ def draw_board(board, state):
         print(i," " * 6, end="")        
     print("\n")
     # printing the state of the game
-    print(f"Goats in hand: {state["goats_left"]}/20" + " " * 5 + f"Captured Goats: {state["goats_captured"]}/5" + " " * 5 + f"Tigers Trapped: {state["tigers_trapped"]}/4" + " " * 5 + f"Turn : {state["turn"]}", end="\n\n")
+    print(f"Goats in hand: {state["goats_left"]}/20" + " " * 5 + f"Captured Goats: {state["goats_captured"]}/5" + " " * 5 + f"Tigers Trapped: {trapped}/4" + " " * 5 + f"Turn : {state["turn"]}", end="\n\n")
     print("G " * state["goats_left"])
     print()
 
@@ -70,6 +70,7 @@ def board_to_text(board):
     pass
 
 def setup_board():
+    
     default_board = [
         ["T", ".", ".", ".", "T"],
         [".", ".", ".", ".", "."],
@@ -77,8 +78,7 @@ def setup_board():
         [".", ".", ".", ".", "."],
         ["T", ".", ".", ".", "T"]
     ]
-    default_state = {"goats_left": 20, "goats_captured": 0, "tigers_trapped": 0, "turn": "G"}
-    draw_board(default_board, default_state)
+    return default_board
 
 def on_board(position): #verifies the validity of a position on the board
     row, col = position
