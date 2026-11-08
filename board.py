@@ -60,7 +60,11 @@ def draw_board(board, state, trapped):
         print(i," " * 6, end="")        
     print("\n")
     # printing the state of the game
-    print(f"Goats in hand: {state["goats_left"]}/20" + " " * 5 + f"Captured Goats: {state["goats_captured"]}/5" + " " * 5 + f"Tigers Trapped: {trapped}/4" + " " * 5 + f"Turn : {state["turn"]}", end="\n\n")
+    print(f"Goats in hand: {state["goats_left"]}/20", end=" " * 5) 
+    print(f"Captured Goats: {state["goats_captured"]}/5", end=" " * 5) 
+    print(f"Tigers Trapped: {trapped}/4", end=" " * 5)
+    print(f"Turn : {state["turn"]}", end="\n\n")
+    
     print("G " * state["goats_left"])
     print()
 
@@ -88,9 +92,7 @@ def on_board(position): #verifies the validity of a position on the board
 def piece_at(board, position): #returns the piece at a given position on the board
 
     row, col = position #unpacks the position tuple into row and column
-    row_pos = ["a", "b", "c", "d", "e"] 
-    row_str = row_pos[row] #converting the row number into a string for the board dictionary
-    return board[row_str][col]
+    return board[row][col]
 
     
 
