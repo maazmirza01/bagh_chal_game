@@ -2,14 +2,7 @@ from board import piece_at, on_board
 from constants import EMPTY, GOAT, TIGER
 
 
-def get_legal_moves(board, neighbours, state):
-    if state["turn"] == GOAT:
-        if state["goats_left"] > 0:
-            return placement_moves(board)
-        else:
-            return step_moves(board, neighbours, GOAT)
-    else:
-        return step_moves(board, neighbours, TIGER) + jump_moves(board, neighbours) 
+
 
 def step_moves(board, neighbours, side): 
     #store all the possible step moves for the given side
@@ -66,7 +59,18 @@ def jump_moves(board, neighbours):
             if board[row][col] == TIGER:
                 all_jumps = all_jumps + jumps_for_tiger(board, neighbours, (row, col))
     return all_jumps
-                          
+
+
+def get_legal_moves(board, neighbours, state):
+    if state["turn"] == GOAT:
+        if state["goats_left"] > 0:
+            return placement_moves(board)
+        else:
+            return step_moves(board, neighbours, GOAT)
+    else:
+        return step_moves(board, neighbours, TIGER) + jump_moves(board, neighbours) 
+
+                           
 def tiger_can_move(board, neighbours, position):
     "takes a position and tells whether the tiger at that position can move or not"
 
