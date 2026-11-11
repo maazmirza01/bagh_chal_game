@@ -70,8 +70,6 @@ def draw_board(board, state, trapped):
 
 
 
-def board_to_text(board):
-    pass
 
 def setup_board():
     
