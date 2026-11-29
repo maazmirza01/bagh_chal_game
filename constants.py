@@ -6,3 +6,5 @@ TOTAL_GOATS=20
 GOATS_TO_WIN=5
 COLUMN_LETTERS="ABCDE"
 SIDE_NAMES={"T":"Tigers","G":"Goats"}
+TOTAL_TIGERS = 4
+DIFFICULTY_DEPTHS = {"easy": 1, "medium": 2, "hard": 4}

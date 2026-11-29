@@ -1,5 +1,36 @@
-from constants import COLUMN_LETTERS, SIDE_NAMES, GOAT
+from constants import COLUMN_LETTERS, SIDE_NAMES, GOAT, DIFFICULTY_DEPTHS
 
+
+def ask_choice(prompt: str, choices : dict):    
+    """Keep asking until the player types a valid choice."""
+    while True:
+        try:
+            choice_str = input(prompt).strip().lower()
+        except EOFError:                 # Ctrl-D: treat it like quit
+            return None
+        else:
+            if choice_str in choices:
+                return choices[choice_str]
+            else:
+                print("I did not understand that. Please try again.")
+            
+def choose_side():
+    """Ask the player to choose a side, and return the chosen side."""
+    prompt = "Choose your side (T for Tiger, G for Goat): "
+    choices = {"t": "T", "g": "G"}
+    return ask_choice(prompt, choices)
+
+def choose_difficulty():
+    choices = {}
+    for number, name in enumerate(DIFFICULTY_DEPTHS, start=1):
+        print(f"{number}. {name.capitalize()}")
+        choices[str(number)] = name
+        choices[name] = name
+    return ask_choice("Choose difficulty level: ", choices)
+
+def wait_for_enter():
+    """Wait for the player to press Enter."""
+    input("Press Enter to continue...")
 
 def position_to_text(position):
     """Turn (row, col) like (1, 1) into text like 'B2'."""
