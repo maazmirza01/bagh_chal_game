@@ -1,5 +1,6 @@
 from constants import GOAT, GOATS_TO_WIN
-from board import setup_board, build_neighbours, draw_board
+from board import setup_board, build_neighbours
+from display import draw_board
 from rules import get_legal_moves,count_trapped_tigers
 from state import new_state, apply_move, check_winner
 from player_input import ask_for_move
