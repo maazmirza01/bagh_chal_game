@@ -1,10 +1,20 @@
-from constants import GOAT, GOATS_TO_WIN
+from constants import GOAT, GOATS_TO_WIN, SIDE_NAMES, DIFFICULTY_DEPTHS
 from board import setup_board, build_neighbours
 from display import draw_board
 from rules import get_legal_moves,count_trapped_tigers
 from state import new_state, apply_move, check_winner
-from player_input import ask_for_move
+from player_input import ask_for_move, wait_for_enter
+from screen import clear_screen
 
+def last_move_message(who, move):
+    return f"Last Move {who}: {move[0]} -> {move[1]}"
+
+def show_position(board, state, neighbours, message=""):
+    clear_screen()
+    count_trapped = count_trapped_tigers(board, neighbours)
+    draw_board(board, state, count_trapped)
+    print(message)
+    print()
 
 def print_rules():
     """Print the rules of Bagh-Chal in plain words."""
@@ -46,20 +56,45 @@ def play_two_player(board=None, state=None):
     if state is None:
         state = new_state()
     neighbours = build_neighbours()
+    message = ""
 
     while True:
-        trapped = count_trapped_tigers(board, neighbours)
-        draw_board(board, state, trapped)
+        show_position(board, state, neighbours, message)
         winner = check_winner(board, neighbours, state)
         if winner is not None:
             show_winner(winner, state)
+            wait_for_enter()
             return
         legal_moves = get_legal_moves(board, neighbours, state)
         move = ask_for_move(legal_moves, state)
         if move is None:
             print("Game ended.")
+            wait_for_enter()
             return
+        message = last_move_message(SIDE_NAMES[state["turn"]], move)
         board, state = apply_move(board, state, move)
+
+def play_vs_computer(human_side, difficulty, board=None, state=None):
+    if board is None:
+            board = setup_board()
+    if state is None:
+        state = new_state()
+    neighbours = build_neighbours() 
+    depth = DIFFICULTY_DEPTHS[difficulty]
+    message= ""
+
+    while True:
+        show_position(board, state, neighbours, message)
+        winner = check_winner(board, neighbours, state)
+        if winner is not None:
+            show_winner(winner, state)
+            wait_for_enter()
+            return
+        if state["turn"] == human_side:
+            move = ask_for_move(get_legal_moves(board, neighbours, state), state)
+                    
+
+    
 
 
 def main():
